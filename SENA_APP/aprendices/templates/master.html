@@ -64,7 +64,7 @@
             background-color: #050505ff;
             color: white;
             padding: 80px 40px; 
-            text-align: center; /* Centrado para que se vea bien */
+            text-align: center; 
         }
         
         .hero-content {
@@ -98,7 +98,7 @@
             display: inline-block;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             transition: transform 0.2s, box-shadow 0.2s;
-            margin: 0 10px; /* Margen por si agregas más botones */
+            margin: 0 10px; 
         }
 
         .btn-hero:hover {
@@ -109,10 +109,9 @@
         /* --- Contenedor Principal --- */
         .main-container {
             padding: 50px;
-            max-width: 1300px; 
+            max-width: 1400px; /* Aumenté un poco el ancho máximo */
             margin: 0 auto;
             width: 100%;
-            /* MEJORA: Flexbox para poner las tarjetas lado a lado */
             display: flex;
             flex-wrap: wrap;
             gap: 30px;
@@ -125,9 +124,9 @@
             padding: 40px; 
             border-radius: 12px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-            /* Ajuste de ancho para que quepan dos */
-            flex: 1 1 450px; 
-            max-width: 600px; 
+            /* Ajuste de flex para que quepan 3 si hay espacio */
+            flex: 1 1 350px; 
+            max-width: 500px; 
             display: flex;
             flex-direction: column;
             gap: 20px;
@@ -136,7 +135,7 @@
         }
 
         .card:hover {
-            transform: translateY(-5px); /* Pequeña animación al pasar el mouse */
+            transform: translateY(-5px); 
         }
 
         .card-header {
@@ -218,6 +217,7 @@
                     <p class="hero-subtitle">Sistema de Gestión Académica del Servicio Nacional de Aprendizaje.</p>
                     <a href="/aprendices" class="btn-hero">Aprendices</a>
                     <a href="/instructores" class="btn-hero">Instructores</a>
+                    <a href="/programas" class="btn-hero">Programas</a>
                 </div>
             </section>
 
@@ -228,11 +228,8 @@
                         <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
                         <h3>Lista de Aprendices</h3>
                     </div>
-                    
                     <p>Consulta el directorio completo de aprendices registrados actualmente en el sistema de formación.</p>
-                    
                     <p class="stats">Registrados: {{ myaprendices|length|default:"5" }}</p>
-                    
                     <a href="/aprendices" class="btn-card">Ver Aprendices</a>
                 </article>
 
@@ -241,12 +238,19 @@
                         <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
                         <h3>Lista de Instructores</h3>
                     </div>
-                    
                     <p>Gestiona la planta de instructores, consulta especialidades y detalles de contacto del personal docente.</p>
-                    
                     <p class="stats">Registrados: {{ lista_instructores|length|default:"10" }}</p>
-                    
                     <a href="/instructores" class="btn-card">Ver Instructores</a>
+                </article>
+
+                <article class="card">
+                    <div class="card-header">
+                        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+                        <h3>Programas de Formación</h3>
+                    </div>
+                    <p>Explora la oferta educativa disponible, fichas técnicas y perfiles de egreso de los programas.</p>
+                    <p class="stats">Disponibles: {{ programas|length|default:"5" }}</p>
+                    <a href="/programas" class="btn-card">Ver Programas</a>
                 </article>
 
             </section>
