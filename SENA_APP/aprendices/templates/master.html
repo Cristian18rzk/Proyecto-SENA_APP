@@ -109,7 +109,7 @@
         /* --- Contenedor Principal --- */
         .main-container {
             padding: 50px;
-            max-width: 1400px; /* Aumenté un poco el ancho máximo */
+            max-width: 1500px; /* Ampliado para acomodar más tarjetas */
             margin: 0 auto;
             width: 100%;
             display: flex;
@@ -124,9 +124,8 @@
             padding: 40px; 
             border-radius: 12px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-            /* Ajuste de flex para que quepan 3 si hay espacio */
-            flex: 1 1 350px; 
-            max-width: 500px; 
+            flex: 1 1 300px; /* Flex base ajustado para mejor distribución */
+            max-width: 450px; 
             display: flex;
             flex-direction: column;
             gap: 20px;
@@ -218,6 +217,7 @@
                     <a href="/aprendices" class="btn-hero">Aprendices</a>
                     <a href="/instructores" class="btn-hero">Instructores</a>
                     <a href="/programas" class="btn-hero">Programas</a>
+                    <a href="/cursos" class="btn-hero">Cursos</a>
                 </div>
             </section>
 
@@ -251,6 +251,16 @@
                     <p>Explora la oferta educativa disponible, fichas técnicas y perfiles de egreso de los programas.</p>
                     <p class="stats">Disponibles: {{ programas|length|default:"5" }}</p>
                     <a href="/programas" class="btn-card">Ver Programas</a>
+                </article>
+
+                <article class="card">
+                    <div class="card-header">
+                        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z"/></svg>
+                        <h3>Gestión de Cursos</h3>
+                    </div>
+                    <p>Administra las fichas de caracterización, horarios, ambientes y asignación de instructores.</p>
+                    <p class="stats">Activos: {{ cursos|length|default:"2" }}</p>
+                    <a href="/cursos" class="btn-card">Ver Cursos</a>
                 </article>
 
             </section>
